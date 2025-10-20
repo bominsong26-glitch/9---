@@ -1,0 +1,281 @@
+/* 기본 여백 제거 및 글꼴 설정 */
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+    /* 사이트 전체의 배경색을 초록색으로 설정합니다! 
+      #4CAF50 은 깔끔한 초록색입니다. 
+      원하는 구체적인 색상 코드가 있다면 이 부분을 수정하세요.
+    */
+    background-color: #02590F; 
+}
+
+/* 각 섹션(페이지)의 공통 스타일 */
+.full-page {
+    /* 각 섹션의 높이를 화면 높이의 100%로 설정합니다.
+      이것이 스크롤할 때 한 페이지씩 '딱' 걸리게 하는 느낌을 줍니다. 
+    */
+    height: 100vh;
+    
+    /* Flexbox를 사용해 내부의 .card 를 수직/수평 중앙에 배치합니다. */
+    display: flex;
+    justify-content: center; /* 가로 중앙 */
+    align-items: center;     /* 세로 중앙 */
+}
+
+/* 4:5 비율의 카드 스타일 (가장 중요한 부분!) */
+.card {
+    /* 높이: 화면 높이의 90% (위아래 여백을 줌) */
+    height: 95vh;
+    
+    /* 너비: 높이의 4/5 ( 90vh * 4/5 = 72vh ) */
+    /* 이렇게 vh 단위를 같이 써야 비율이 유지됩니다. */
+    width: 76vh;
+    
+    background-color: white; /* 카드는 흰색 배경 */
+    border-radius: 10px; /* 모서리를 둥글게 */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* 입체감을 위한 그림자 */
+    
+    /* 내부의 이미지와 텍스트를 세로로 쌓기 위해 flex 설정 */
+    display: flex;
+    flex-direction: column; /* 세로 방향으로 쌓기 */
+    
+    /* 내용이 카드를 넘어갈 경우 숨깁니다. (주로 radius 때문) */
+    overflow: hidden; 
+}
+
+/* 카드 내부의 이미지 스타일 */
+.card img {
+    width: 100%; /* 카드 너비에 꽉 맞춤 */
+    
+    /* 이미지 영역이 카드 높이의 약 80%를 차지하도록 설정합니다.
+      텍스트 영역은 20%를 차지하게 됩니다. 
+      이 비율은 조절 가능합니다. (예: 75% / 25%)
+    */
+    height: 80%;
+    object-fit: cover; /* 80% 공간에 이미지가 꽉 차도록 비율 유지하며 자르기 */
+    object-position: top;
+}
+
+/* 카드 내부의 텍스트 영역 스타일 */
+.card-text {
+    /* 남은 20%의 높이를 차지 */
+    height: 20%; 
+    
+    padding: 20px; /* 안쪽 여백 */
+    
+    /* padding이 높이(height) 계산에 포함되도록 설정합니다.
+      이게 없으면 실제 높이가 20% + 40px(padding) 가 되어버립니다.
+    */
+    box-sizing: border-box; 
+    
+    overflow-y: auto; /* 텍스트가 20% 영역보다 많아지면 스크롤바 생성 */
+    
+    color: #E5FFB6; /* 기본 글자색 (너무 진한 검은색보다 부드러움) */
+    background-color: #D7FFBA;
+}
+
+.card-text h2 {
+    margin-top: 0; /* 제목의 위쪽 여백 제거 */
+}
+/*
+========================================
+각 카드별 텍스트 영역 배경색 (개별 설정)
+========================================
+*/
+
+/* 1번 카드 텍스트 배경 */
+#page-1 .card-text {
+    background-color: #001009; /* 매우 연한 초록 */
+}
+
+/* 2번 카드 텍스트 배경 */
+#page-2 .card-text {
+    background-color: #023000; /* 1번보다 더 연한 초록 */
+}
+
+/* 3번 카드 텍스트 배경 */
+#page-3 .card-text {
+    background-color: #001C1E; /* 살짝 진한 연두 */
+}
+
+/* 4번 카드 텍스트 배경 */
+#page-4 .card-text {
+    background-color: #052C00; /* 아이보리/연노랑 */
+}
+
+/* 5번 카드 텍스트 배경 */
+#page-5 .card-text {
+    background-color: #052C00; /* 1번보다 진한 초록 */
+}
+
+/* 6번 카드 텍스트 배경 */
+#page-6 .card-text {
+    background-color: #052C00; /* 연한 청록 */
+}
+
+/* 7번 카드 텍스트 배경 */
+#page-7 .card-text {
+    background-color: #052C00; /* 라임색 */
+}
+
+/* 8번 카드 텍스트 배경 */
+#page-8 .card-text {
+    background-color: #003616; /* 또 다른 연초록 */
+}
+
+/* 9번 카드 텍스트 배경 */
+#page-9 .card-text {
+    background-color: #023515; /* 1번과 비슷하지만 살짝 다름 */
+}
+
+/* 10번 카드 텍스트 배경 */
+#page-10 .card-text {
+    background-color: #E5FFB6; /* 매우 연한 회색 */
+}
+
+/* 11번 카드 텍스트 배경 */
+#page-11 .card-text {
+    background-color: #E5FFB6; /* 풀색 느낌 */
+}
+
+/* 12번 카드 텍스트 배경 */
+#page-12 .card-text {
+    background-color: #E5FFB6; /* 거의 흰색에 가까운 회색 */
+}
+
+/* 13번 카드 텍스트 배경 */
+#page-13 .card-text {
+    background-color: #03391A; /* 거의 흰색에 가까운 회색 */
+}
+/*
+========================================
+기본 글꼴 및 페이지별 색상 설정
+========================================
+*/
+
+/* --- 1. 기본 글꼴 설정 --- */
+
+/* 제목(h2) 글꼴 설정 */
+.card-text h2 {
+    font-family: 'NanumSquareNeo', sans-serif; /* 제목: 나눔 스퀘어 네오 */
+    font-weight: 2000; /* 글꼴 두께 (ExtraBold) */
+    margin-top: 0; /* 제목 위쪽 여백 제거 (원래 코드) */
+}
+
+/* 본문(p) 글꼴 설정 (필요시) */
+.card-text p {
+    font-family: 'Noto Sans KR', sans-serif; /* 본문: Noto Sans KR (body와 동일) */
+    font-weight: 500; /* 글꼴 두께 (Regular) */
+}
+/* --- 2. 페이지별 텍스트 색상 설정 --- */
+
+/* 1~9번, 13번 카드: 배경이 어두우니 글자를 밝게
+*/
+
+/* 1번 카드 텍스트 */
+#page-1 .card-text {
+    color: white; /* 이 안의 모든 글자(h2, p)를 흰색으로 */
+}
+
+/* 2번 카드 텍스트 */
+#page-2 .card-text {
+    color: white; /* 기본은 흰색 */
+}
+/* 2번 카드 제목만 따로 색 변경 (예시) */
+#page-2 .card-text h2 {
+    color: #E5FFB6; /* 연한 초록색 */
+}
+
+/* 3번 카드 텍스트 */
+#page-3 .card-text {
+    color: #E0F2F1; /* 연한 청록색 */
+}
+
+/* 4~7번 카드 텍스트 (배경색이 같으니 묶어서 처리) */
+#page-4 .card-text,
+#page-5 .card-text,
+#page-6 .card-text,
+#page-7 .card-text {
+    color:#E5FFB6;
+}
+
+/* 8번 카드 텍스트 */
+#page-8 .card-text {
+    color: #E5FFB6; /* 2번 제목과 같은 연한 초록 */
+}
+
+/* 9번 카드 텍스트 */
+#page-9 .card-text {
+    color: #E5FFB6;
+}
+
+/* 13번 카드 텍스트 */
+#page-13 .card-text {
+    color: #E5FFB6;
+}
+
+
+/* 10~12번 카드: 배경이 밝으니 글자를 어둡게
+*/
+
+/* 10~12번 카드 (배경색이 같으니 묶어서 처리) */
+#page-10 .card-text,
+#page-11 .card-text,
+#page-12 .card-text {
+    color: #052C00; /* 기본 글자는 진한 회색 */
+}
+/* 10~12번 카드의 제목만 따로 색 변경 */
+#page-10 .card-text h2,
+#page-11 .card-text h2,
+#page-12 .card-text h2 {
+    color: #052C00; /* 진한 녹색 */
+}
+/*
+========================================
+페이지별 개별 스타일 (크기, 색상 등)
+================================"========
+*/
+
+/* 1번 카드(표지)의 제목만 더 크게 만들기 */
+#page-1 .card-text h2 {
+    /* 👇 이 숫자를 조절해서 크기를 정하세요! */
+    font-size: 40px; 
+}
+#page-3 .card-text h2 {
+    /* 👇 이 숫자를 조절해서 크기를 정하세요! */
+    font-size: 40px; 
+}
+
+#page-10 .card-text h2 {
+    /* 👇 이 숫자를 조절해서 크기를 정하세요! */
+    font-size: 40px; 
+}
+
+/*
+========================================
+마지막 페이지 텍스트 정렬
+========================================
+*/
+#page-10 .card-text {
+    
+    /* 1. 가로 (수평) 가운데 정렬 */
+    text-align: center;
+    
+    /* 2. 세로 (수직) 가운데 정렬 (필요한 경우) */
+    /* 텍스트를 텍스트 영역(20% 높이)의 정중앙에 오게 합니다. */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* 13번 카드(마지막 페이지) 텍스트 가운데 정렬 */
+#page-13 .card-text {
+    
+    /* 1. 가로 (수평) 가운데 정렬 */
+    text-align: center;
+    
+    /* 2. 세로 (수직) 가운데 정렬 (필요한 경우) */
+    /* 텍스트를 텍스트 영역(20% 높이)의 정중앙에 오게 합니다. */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
